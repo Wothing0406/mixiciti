@@ -1,0 +1,27 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: mixicity_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: masoi_db
+      MYSQL_ROOT_PASSWORD: masoi_password
+    volumes:
+      - ./mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+  masoi-bot:
+    build: .
+    container_name: mixicity_bot
+    restart: always
+    depends_on:
+      - db
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
